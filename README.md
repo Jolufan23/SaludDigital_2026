@@ -49,6 +49,7 @@ En VS Code, abre la carpeta del proyecto y elige el intérprete `.venv` (ya est�
 | Fase | Notebook | Qué hace |
 |---|---|---|
 | 1 | `1_Crear_Carpetas.ipynb` | Crea las carpetas del proyecto con `os` y `pathlib` |
+| 2 | `2_Crear_Estructura.ipynb` | Define el esquema y genera `data/base.csv` |
 
 ## Autor
 

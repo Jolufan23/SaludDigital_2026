@@ -13,6 +13,9 @@ pipeline {
         // Base de MongoDB aparte, para que las pruebas no toquen la base del proyecto
         MONGO_DB = 'SaludDigital_2026_ci'
         PYTHONUTF8 = '1'
+        // Jenkins corre como la cuenta SYSTEM de Windows: Jupyter no puede restringir el archivo
+        // de conexión del kernel a ese "usuario" (WinError 1332), así que se omite ese paso
+        JUPYTER_ALLOW_INSECURE_WRITES = '1'
     }
 
     options {

@@ -116,6 +116,33 @@ Del archivo de origen (100,000 registros) el ETL dejó **96,241 atenciones váli
 
 > Los datos son simulados (semilla 2026): las cifras ilustran el método, no describen a un centro médico real.
 
+## Evidencias
+
+### Control de versiones (`git/`)
+
+Un commit por fase, hecho desde PowerShell en la carpeta del proyecto:
+
+| Captura | Commit |
+|---|---|
+| `git/1er_commit.png` | Fase 1: estructura de carpetas del proyecto y entorno virtual |
+| `git/2do_commit.png` | Fase 2: esquema de datos y archivo base.csv |
+| `git/3er_commit.png` | Fase 3: generación de 100000 registros simulados de pacientes |
+| `git/4to_commit.png` | Fase 4: proceso ETL y datos limpios en pacientes_clean.csv |
+| `git/5to_commit.png` | Fase 5: carga de pacientes en MongoDB SaludDigital_2026 |
+| `git/6to_commit.png` | Fase 6: reportes, gráficos y conclusiones |
+
+### Integración continua (`ci/`)
+
+| Captura | Qué muestra |
+|---|---|
+| `ci/job_jenkins1.png` | Tarea `SaludDigital_2026`: disparador "Consultar repositorio (SCM)", que revisa GitHub cada 2 minutos (`H/2 * * * *`) |
+| `ci/job_jenkins2.png` | Pipeline desde SCM: repositorio de GitHub, credencial de solo lectura y rama `*/main` |
+| `ci/job_jenkins3.png` | Página de la tarea: build #3 correcto, artefactos guardados (CSV limpio y los 4 gráficos) e historial de builds |
+| `ci/job_jenkins4.png` | Etapas del build #3, todas en verde, con la salida de la validación |
+| `ci/job_jenkins5.png` | Final de la consola: validación 13 de 13 y `Finished: SUCCESS` |
+
+Los builds #1 y #2 fallaron mientras se ajustaba la configuración. El #1 falló porque el token de GitHub todavía no tenía acceso al repositorio. El #2 falló porque Jupyter no podía proteger su archivo de conexión bajo la cuenta SYSTEM con la que corre el servicio de Jenkins; se resolvió con la variable `JUPYTER_ALLOW_INSECURE_WRITES` en el `Jenkinsfile`. El build #3 se lanzó solo al detectar ese commit y pasó todas las etapas.
+
 ## Autor
 
 ```bash

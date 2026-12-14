@@ -1,0 +1,5 @@
+# Entorno virtual y archivos temporales de Python/Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.log

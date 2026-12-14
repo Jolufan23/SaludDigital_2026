@@ -26,6 +26,8 @@ SaludDigital_2026/
 │   ├── 4_Proceso_ETL.ipynb
 │   ├── 5_Loading_MongoDB.ipynb
 │   └── 6_Reportes.ipynb
+├── main.py                # orquestador: ejecuta las 6 fases y valida
+├── Jenkinsfile            # pipeline de integración continua
 ├── requirements.txt       # librerías del entorno virtual
 └── README.md
 ```
@@ -54,6 +56,35 @@ En VS Code, abre la carpeta del proyecto y elige el intérprete `.venv` (ya est�
 | 4 | `4_Proceso_ETL.ipynb` | Limpia los datos: duplicados, nulos, texto, fechas y tipos; guarda `database/pacientes_clean.csv` |
 | 5 | `5_Loading_MongoDB.ipynb` | Crea la base `SaludDigital_2026` y la colección `pacientes` (con validación de esquema e índices) e inserta los registros limpios |
 | 6 | `6_Reportes.ipynb` | Lee los pacientes desde MongoDB y genera los cuatro reportes en `reports/` |
+
+## Ejecutar todo el flujo con `main.py`
+
+`main.py` ejecuta los notebooks en orden (con `nbclient`, guardando sus resultados) y al final valida lo que dejó cada fase:
+
+```powershell
+python main.py              # las 6 fases y la validación
+python main.py --fase 4     # solo una fase
+python main.py --validar    # solo la validación
+python main.py --entorno    # versiones y conexión a MongoDB
+```
+
+La validación comprueba 13 puntos: carpetas, esquema de `base.csv`, 100,000 registros con nulos y duplicados en el origen, datos limpios sin nulos ni duplicados y con tipos correctos, la misma cantidad de documentos en MongoDB y los cuatro reportes. Si algo falla, termina con código de error 1.
+
+## Integración continua con Jenkins
+
+El `Jenkinsfile` define un pipeline que Jenkins (servicio de Windows en `localhost:8080`) ejecuta cada vez que llega un commit nuevo a la rama `main` de GitHub (revisa el repositorio cada 2 minutos):
+
+| Etapa | Qué hace |
+|---|---|
+| Entorno | Muestra las versiones de Python y librerías y prueba la conexión a MongoDB |
+| Fases 1-2 | Estructura de carpetas y esquema |
+| Fase 3 | Genera los 100,000 registros |
+| Fase 4 | ETL |
+| Fase 5 | Carga en MongoDB, en la base aparte `SaludDigital_2026_ci` |
+| Fase 6 | Reportes |
+| Validación | `main.py --validar`: el build falla si alguna comprobación no se cumple |
+
+Si todo sale bien, guarda como artefactos del build los cuatro reportes y `pacientes_clean.csv`.
 
 ## Resultados
 

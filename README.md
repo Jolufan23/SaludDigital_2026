@@ -52,6 +52,7 @@ En VS Code, abre la carpeta del proyecto y elige el intérprete `.venv` (ya est�
 | 2 | `2_Crear_Estructura.ipynb` | Define el esquema y genera `data/base.csv` |
 | 3 | `3_Generar_Data_Turismo.ipynb` | Genera `data/pacientes.csv` con 100 000 registros simulados, con nulos, texto inconsistente, fechas en varios formatos y duplicados |
 | 4 | `4_Proceso_ETL.ipynb` | Limpia los datos: duplicados, nulos, texto, fechas y tipos; guarda `database/pacientes_clean.csv` |
+| 5 | `5_Loading_MongoDB.ipynb` | Crea la base `SaludDigital_2026` y la colección `pacientes` (con validación de esquema e índices) e inserta los registros limpios |
 
 ## Autor
 
